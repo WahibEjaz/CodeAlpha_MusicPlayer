@@ -1,0 +1,304 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #f5f0f0;
+    font-family: 'Montserrat', sans-serif;
+}
+.sidebar{
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 196px;
+    background-color: #000000;
+    padding: 24px;
+}
+.sidebar .logo img{
+    width: 130px;
+}
+.sidebar .navigation ul{
+    list-style: none;
+    margin-top: 20px;
+}
+.sidebar .navigation ul li{
+    padding: 10px 0px;
+}
+.sidebar .navigation ul li a{
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+.sidebar .navigation ul li a:hover,
+.sidebar .navigation ul li a:active,
+.sidebar .navigation ul li a:focus{
+    color: #fd4747;
+}
+.sidebar .navigation ul li a:hover .fa,
+.sidebar .navigation ul li a:active .fa,
+.sidebar .navigation ul li a:focus .fa{
+    color:  #fd4747;
+} 
+.sidebar .navigation ul li .fa{
+    font-size: 20px;
+    margin-right: 10px;
+}
+.sidebar .navigation ul li a:hover .fa:hover,
+.sidebar .navigation ul li a:active .fa:active,
+.sidebar .navigation ul li a:focus .fa:focus{
+    color: #ffffff;
+} 
+.sidebar .policies{
+    position: absolute;
+    bottom: 100px;
+}
+.sidebar .policies ul{
+    list-style: none;
+}
+.sidebar .policies ul li{
+    padding-bottom: 5px;
+}
+.sidebar .policies ul li a{
+    color: #ffffff;
+    font-weight:500;
+    text-decoration: none;
+    font-size: 10px;
+}
+.sidebar .policies ul li a:hover,
+.sidebar .policies ul li a:active,
+.sidebar .policies ul li a:focus{
+    text-decoration: underline;
+}
+.maincontainer{
+    margin-left: 245px;
+    margin-bottom: 100px;
+}
+.topbar{
+    display: flex;
+    justify-content: space-between;
+    background-color:  #1db954;
+    padding: 14px 30px;;
+}
+.topbar .prev-next-button button{
+    color: #ffffff;
+    cursor: not-allowed;
+    width: 34px;
+    height: 34px;
+    border-radius: 100%;
+    font-size:18px;
+    border: 0px;
+    background-color:#090909;
+    margin-right: 10px;
+}
+.topbar .navbar{
+    display: flex;
+    align-items: center;
+}
+.topbar .navbar ul{
+    list-style: none;
+}
+.topbar .navbar ul li{
+    display: inline-block;
+    margin: 0px 8px;
+    width: 70px;
+}
+.topbar .navbar ul li a{
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.topbar .navbar ul li a:hover,
+.topbar.navbar ul li a:active,
+.topbar .navbar ul li a:focus{
+    color: #000000;
+    font-size: 15px;
+}
+.topbar .navbar ul li.divider{
+    color: #ffffff;
+    font-size: 26px;
+    margin: 0px 20px;
+    width: auto;
+}
+.topbar .navbar button{
+    background-color: #ffffff;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 14px 30px;
+    border: 0px;
+    border-radius: 40px;
+    cursor:pointer;
+    margin-left: 20px;
+}
+.topbar .navbar button:hover,
+.topbar .navbar button:active,
+.topbar .navbar button:focus{
+    background-color: #000000;
+}
+
+/* .bottombar{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to right,#ae2896, #509bf5);
+    padding: 10px 40px;
+    display:flex;
+    justify-content: space-between;
+}
+.bottombar h6{
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+.bottombar p{
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+.bottombar button{
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 30px;
+    border: 0px;
+    border-radius: 40px;
+    cursor: pointer;
+} */
+.playlists{
+    padding: 20px 40px;
+}
+.playlists h2{
+    color: #000000;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+.playlists .lists{
+    display: flex;
+    margin-bottom: 20px;
+    /* gap: 10px; */
+    overflow: hidden;
+}
+.playlists .lists .item{
+    min-width: 140px;
+    width: 160px;
+    padding: 15px;
+    background-color: #000000;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all ease 0.4s;
+}
+.playlists .lists .item:hover{
+    background-color:  #878282;
+}
+.playlists .lists .item img{
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+.playlists .lists .item .play{
+    position: relative;
+}
+.playlists .lists .item .play .fa{
+    position: absolute;
+    right: 10px;
+    top: -60px;
+    border-radius: 100%;
+    background-color: #1db954;
+    padding: 18px;
+    opacity: 0;
+    transition: all ease 0.4s;
+}
+.playlists .lists .item:hover .play .fa{
+    opacity: 1;
+    transform: translateY(-20px);
+}
+.playlists .lists .item h4{
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.playlists .lists .item p{
+    color: #989898;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 600;
+}
+.playlists hr{
+    margin: 40spx 0px 0px;
+    border-color: #c2c2c2;
+}
+
+   /* Sidebar responsiveness  */
+@media (max-width: 500px){
+    .sidebar{
+        width: 80px;
+        padding: 10px;
+        position: fixed;
+    }
+    .sidebar .logo a img{
+        width: 80px;
+    }
+    .text
+    {
+        display: none;
+    }
+    .sidebar .navigation ul li{
+        padding-left: 30px;
+    }
+}
+/* Navbar Responsiveness */
+.navbar label #btn{
+    color: white;
+    font-size: 30px;
+    float: right;
+    cursor: pointer;
+    display: none;
+}
+.navbar #check{
+    display: none;
+}
+@media (max-width: 500px)
+{
+    .topbar .prev-next-button{
+        display: none;
+    }
+    .navbar ul{
+        display: none;
+    }
+    .navbar button{
+        display: none;
+    }
+    .navbar label #btn{
+        display: block;
+        position: relative;
+        left: 180px;
+    }
+}
+/* Playlist responsivenes */
+@media (max-width: 500px)
+{
+    .maincontainer{
+        margin-left: 114px;
+    }
+    .playlists{
+        padding: 0px 0px;
+    }
+    .playlists .lists{
+        overflow-x: auto;
+    }
+    .playlists .lists ::-webkit-scrollbar{
+        width: 0;
+    }
+
+}

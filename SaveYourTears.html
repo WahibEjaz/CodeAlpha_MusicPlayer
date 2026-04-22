@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="SongsStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/df8fcfe1e2.js" crossorigin="anonymous"></script>
+    <title>Save Your Tears</title>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">
+            <a href="#"><img src="img\logo2.png" alt="logo"></a>
+        </div>
+    </div>
+    <div class="maincontainer" id="Song2">
+        <a href="home.php">
+            <span class="fa-solid fa-caret-down"></span>
+        </a>
+        <img src="img\SaveYourTears.jpeg" alt="SaveYourTears">
+        <div class="song">
+            <h4>Save Your Tears - Remix</h4>
+            <h6>The Weeknd ft.Ariana Grande</h6>
+            <!-- <audio controls>
+                <source src="songs\SaveYourTears.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio> -->
+        </div>
+        <div class="audiocontainer">
+            <div class="audioplayer">
+                <audio  id="audioPlayer" controls autoplay>
+                    <source src="songs\SaveYourTears.ogg" type="audio/ogg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            <div class="additionalcontrols">
+                <a href="Shutdown.html" >
+                    <button class="fa-solid fa-forward" style="height: 30px;
+                width: 30px;
+                border-radius: 10px;" ></button>
+                </a>
+                
+                <button class="fa-solid fa-repeat" id="loopButton" style="height: 30px;
+                width: 30px;
+                border-radius: 10px;"></button>
+            </div>
+        </div>
+            
+        
+    </div>
+    <script>
+        const audioPlayer = document.getElementById('audioPlayer');
+        const loopButton = document.getElementById('loopButton');
+
+        // Loop functionality
+        let isLooping = false;
+
+        loopButton.addEventListener('click', () => {
+            isLooping = !isLooping; // Toggle looping state
+            audioPlayer.loop = isLooping; // Set the audio player's loop property
+            loopButton.style.backgroundColor = isLooping ? '#28a745' : '#007BFF'; // Change button color
+        });
+    </script>
+    </div>
+</body>
+</html>

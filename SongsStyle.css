@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+
+    background-color: #121212;
+    font-family: 'Montserrat', sans-serif;
+}
+.topbar{
+    background-color: #000000;
+    height: 50px;
+    margin-bottom: 10px;
+}
+.topbar .logo img{
+    height: 40px;
+}
+.maincontainer{
+    position: relative;
+    left: 31%;
+    height: 560px;
+    width: 500px;
+    box-shadow: 0px 0px 5px 5px #b3b3b3;
+}
+.maincontainer a span{
+    color: antiquewhite;
+    font-size: xx-large;
+    position: relative;
+    bottom: 370px;
+    margin-left: 5px;
+}
+.maincontainer img{
+    height: 400px;
+    width: 400px;
+    border-radius: 12px;
+    position: relative;
+    left: 22px;
+    top: 40px;
+}
+.maincontainer .song{
+    position: relative;
+    top: 45px;
+    
+}
+.maincontainer .song h4{
+    color: #ffffff;
+    font-size: 25px;
+    margin-left: 10px;
+
+}
+.maincontainer .song h6{
+    color: #ffffff;
+    font-size: 15px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+
+}
+.maincontainer .song audio{
+    width:500px;
+    border-radius: 8px;
+    height: 35px;
+   
+}
+.audiocontainer{
+    display: flex; /* Enables flexbox */
+    justify-content: space-between; 
+    align-items: center;
+}
+ .audiocontainer .audioplayer{
+    margin-top: 40px;
+    
+ }
+ .audiocontainer .audioplayer audio{
+    width: 400px;
+ }
+ .audiocontainer .additionalcontrols{
+    margin-top: 30px;
+ }
