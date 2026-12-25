@@ -236,8 +236,8 @@ function clean_library(string $json): ?string
     $songs = fn ($list) => array_values(array_intersect($known, is_array($list) ? array_filter($list, 'is_string') : []));
     $playlists = [];
     foreach (array_slice($data['playlists'], 0, 100) as $playlist) {
-        if (is_string($playlist['id'] ?? null) && is_string($playlist['name'] ?? null)) {
-            $playlists[] = ['id' => mb_substr($playlist['id'], 0, 40), 'name' => mb_substr($playlist['name'], 0, 60), 'songs' => $songs($playlist['songs'] ?? [])];
+        if (is_string($playlist['id'] ?? null) && preg_match('/^[a-z0-9]{1,40}$/D', $playlist['id']) && is_string($playlist['name'] ?? null)) {
+            $playlists[] = ['id' => $playlist['id'], 'name' => mb_substr($playlist['name'], 0, 60), 'songs' => $songs($playlist['songs'] ?? [])];
         }
     }
 
