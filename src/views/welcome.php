@@ -25,7 +25,7 @@
     </main>
 
     <footer>
-        <p>Built by <a href="https://wahibejaz.vercel.app">Wahib Ejaz</a> during his CodeAlpha internship. The music and the covers were made for this project.</p>
+        <p>Built by <a href="https://wahib-ejaz-portfolio.vercel.app">Wahib Ejaz</a> during his CodeAlpha internship. The music and the covers were made for this project.</p>
     </footer>
 </div>
 <script src="/welcome.js" type="module"></script>
