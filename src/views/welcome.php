@@ -1,16 +1,15 @@
 <div class="welcome">
     <header class="top">
         <a class="logo" href="/"><img src="/favicon.svg" alt="" width="36" height="36">Saaz</a>
-        <a class="button quiet" href="/login">Log in</a>
     </header>
 
     <main class="split">
         <div>
             <h1>Six original songs, one small player</h1>
-            <p>Press a cover to hear it. Make an account to keep your likes and playlists.</p>
+            <p>Press a cover to hear it. With an account your likes and playlists are there on every device.</p>
             <div class="buttons">
-                <form action="/guest" method="post"><button class="button main">Listen as a guest</button></form>
-                <a class="button quiet" href="/signup">Create an account</a>
+                <a class="button main" href="/signup">Create an account</a>
+                <a class="button quiet" href="/login">Log in</a>
             </div>
         </div>
         <ul class="wall">

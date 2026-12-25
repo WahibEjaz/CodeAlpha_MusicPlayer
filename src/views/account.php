@@ -1,31 +1,45 @@
+<?php
+// One form field with its help or error under it
+$input = function (string $id, string $label, string $type, string $complete, string $value = '', string $help = '') use ($errors): void { ?>
+                <label for="<?= $id ?>"><?= $label ?></label>
+                <input id="<?= $id ?>" name="<?= $id ?>" type="<?= $type ?>" value="<?= text($value) ?>" autocomplete="<?= $complete ?>" required
+                    <?= isset($errors[$id]) ? 'aria-invalid="true" autofocus' : '' ?> aria-describedby="<?= $id ?>-help">
+                <p id="<?= $id ?>-help" class="<?= isset($errors[$id]) ? 'error' : 'help' ?>"><?= text($errors[$id] ?? $help) ?></p>
+<?php } ?>
 <div class="welcome">
     <header class="top">
         <a class="logo" href="/"><img src="/favicon.svg" alt="" width="36" height="36">Saaz</a>
-        <a class="button quiet" href="<?= $new ? '/login' : '/signup' ?>"><?= $new ? 'Log in' : 'Create an account' ?></a>
+        <a class="button quiet" href="<?= $kind === 'login' ? '/signup' : '/login' ?>"><?= $kind === 'login' ? 'Create an account' : 'Log in' ?></a>
     </header>
 
     <main class="split form">
         <div>
             <h1><?= text($title) ?></h1>
             <?php if (isset($errors['form'])): ?><p class="problem" role="alert"><?= text($errors['form']) ?></p><?php endif ?>
-            <form action="<?= $new ? '/signup' : '/login' ?>" method="post">
-                <label for="name">Name</label>
-                <input id="name" name="name" value="<?= text($name) ?>" autocomplete="username" autocapitalize="none" maxlength="20" required
-                    <?= isset($errors['name']) ? 'aria-invalid="true" autofocus' : '' ?> aria-describedby="name-help">
-                <p id="name-help" class="<?= isset($errors['name']) ? 'error' : 'help' ?>"><?= text($errors['name'] ?? ($new ? '3 to 20 letters, numbers or underscores.' : '')) ?></p>
-
-                <label for="password">Password</label>
-                <input id="password" name="password" type="password" autocomplete="<?= $new ? 'new-password' : 'current-password' ?>" required
-                    <?= isset($errors['password']) ? 'aria-invalid="true" autofocus' : '' ?> aria-describedby="password-help">
-                <p id="password-help" class="<?= isset($errors['password']) ? 'error' : 'help' ?>"><?= text($errors['password'] ?? ($new ? 'At least 8 characters.' : '')) ?></p>
-
-                <button class="button main wide"><?= $new ? 'Create account' : 'Log in' ?></button>
+            <?php if ($sent): ?>
+                <p class="sent" role="status">If <?= text($email) ?> has an account, a link to choose a new password is on its way.</p>
+            <?php else: ?>
+            <form action="/<?= $kind ?>" method="post">
+<?php
+$input('email', 'Email', 'email', 'email', $email);
+if ($kind === 'signup') {
+    $input('name', 'Name', 'text', 'name', $name);
+}
+if ($kind !== 'forgot') {
+    $input('password', 'Password', 'password', $kind === 'signup' ? 'new-password' : 'current-password', '', $kind === 'signup' ? 'At least 8 characters.' : '');
+}
+?>
+                <button class="button main wide"><?= ['signup' => 'Create account', 'login' => 'Log in', 'forgot' => 'Send me a link'][$kind] ?></button>
             </form>
-            <form action="/guest" method="post"><button class="button quiet wide">Listen as a guest</button></form>
-            <?php if (!has_database()): ?>
-                <p class="help">This online demo has no database. Your account is kept in this browser only, so do not use a password you use elsewhere.</p>
+            <?php endif ?>
+            <?php if ($kind === 'login'): ?>
+                <p class="help"><a href="/forgot">Forgot your password?</a></p>
+                <form class="guest" action="/guest" method="post">
+                    <p class="help">Only looking? A guest can play everything. Likes and playlists stay in this browser.</p>
+                    <button class="button quiet">Listen as a guest</button>
+                </form>
             <?php endif ?>
         </div>
-        <img class="picture" src="/covers/<?= $new ? 'last-rickshaw-home' : 'rooftop-stars' ?>.svg" alt="" width="400" height="400">
+        <img class="picture" src="/covers/<?= $kind === 'signup' ? 'last-rickshaw-home' : 'rooftop-stars' ?>.svg" alt="" width="400" height="400">
     </main>
 </div>

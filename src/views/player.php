@@ -1,4 +1,4 @@
-<?php $data = ['user' => ['name' => $user['name'], 'guest' => $user['guest']], 'songs' => SONGS, 'moods' => MOODS]; ?>
+<?php $data = ['user' => ['id' => $user['id'], 'name' => $user['name'], 'guest' => $user['guest']], 'library' => $library, 'songs' => SONGS, 'moods' => MOODS]; ?>
 <div class="app">
     <header class="side">
         <a class="logo" href="#home"><img src="/favicon.svg" alt="" width="36" height="36">Saaz</a>

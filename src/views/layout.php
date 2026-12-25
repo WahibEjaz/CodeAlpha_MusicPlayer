@@ -8,7 +8,7 @@
     <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saaz | A small music player">
-    <meta property="og:description" content="Six original songs, playlists, likes and search. Listen as a guest, without an account.">
+    <meta property="og:description" content="Six original songs, playlists, likes and search.">
     <meta property="og:url" content="https://saaz-player.vercel.app/">
     <meta property="og:image" content="https://saaz-player.vercel.app/share.jpg">
     <meta name="twitter:card" content="summary_large_image">

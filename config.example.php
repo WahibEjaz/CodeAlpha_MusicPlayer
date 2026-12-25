@@ -1,5 +1,5 @@
 <?php
-// Copy this file to config.local.php and fill it in to use MySQL on your own computer.
+// Copy this file to config.local.php and fill it in to keep the accounts in MySQL instead of Firebase.
 // Online, set the same names as environment variables instead.
 return [
     'DB_HOST' => 'localhost',

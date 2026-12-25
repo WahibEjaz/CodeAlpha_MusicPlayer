@@ -1,17 +1,19 @@
-const { user, songs, moods } = JSON.parse(document.getElementById('data').textContent)
+const { user, library, songs, moods } = JSON.parse(document.getElementById('data').textContent)
 const $ = id => document.getElementById(id)
 const view = $('view')
 const dialog = $('dialog')
 const songById = Object.fromEntries(songs.map(song => [song.id, song]))
 
-/* ---------- What is saved in this browser, for each person ---------- */
+/* ---------- What is saved ---------- */
 
-const KEY = `saaz:${user.guest ? 'guest' : user.name.toLowerCase()}`
+// Likes and playlists belong to the account. A guest keeps them in this browser, and so do the player's buttons.
+
+const KEY = `saaz:${user.id}`
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {} } catch { return {} } })()
 
 const state = {
-  likes: saved.likes ?? [],
-  playlists: saved.playlists ?? [], // { id, name, songs }
+  likes: library?.likes ?? saved.likes ?? [],
+  playlists: library?.playlists ?? saved.playlists ?? [], // { id, name, songs }
   volume: saved.volume ?? 0.8,
   repeat: saved.repeat ?? 'off',    // off, all or one
   shuffle: saved.shuffle ?? false,
@@ -23,8 +25,31 @@ const state = {
 
 function save() {
   const { likes, playlists, volume, repeat, shuffle, current } = state
-  try { localStorage.setItem(KEY, JSON.stringify({ likes, playlists, volume, repeat, shuffle, current })) } catch { /* storage is off */ }
+  const own = user.guest ? { likes, playlists } : {}
+  try { localStorage.setItem(KEY, JSON.stringify({ ...own, volume, repeat, shuffle, current })) } catch { /* storage is off */ }
+  if (!user.guest) sendLibrary()
 }
+
+let sent = JSON.stringify({ likes: state.likes, playlists: state.playlists })
+let soon
+function sendLibrary() {
+  clearTimeout(soon)
+  soon = setTimeout(sendNow, 500) // several quick changes go together
+}
+
+async function sendNow() {
+  clearTimeout(soon)
+  const body = JSON.stringify({ likes: state.likes, playlists: state.playlists })
+  if (user.guest || body === sent) return
+  const before = sent
+  sent = body
+  const answer = await fetch('/library', { method: 'POST', body, keepalive: true }).catch(() => null)
+  if (answer?.ok) return
+  sent = before
+  if (answer?.status === 401) location.href = '/login'
+  else notice('That was not saved. Check your connection.')
+}
+addEventListener('pagehide', sendNow)
 
 /* ---------- Small helpers ---------- */
 

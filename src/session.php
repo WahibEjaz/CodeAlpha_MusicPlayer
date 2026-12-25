@@ -10,13 +10,13 @@ function secret_key(): string
     if ($key !== '') {
         return $key;
     }
-    if (has_database()) {
-        throw new RuntimeException('Set APP_SECRET before you connect a database.');
+    if (has_mysql()) {
+        throw new RuntimeException('Set APP_SECRET before you connect MySQL.');
     }
 
-    // Without a database there is nothing to protect:
-    // an account exists only in the cookie of the person who made it.
-    return 'demo';
+    // With Firebase the signature is not what protects an account. The cookie holds a key
+    // that Firebase gave to this person, and Firebase checks it before it shows any data.
+    return 'saaz';
 }
 
 function sign(string $name, string $body): string
@@ -55,15 +55,18 @@ function read_cookie(string $name): ?array
     return is_array($data) && ($data['until'] ?? 0) > time() ? $data : null;
 }
 
-/** @return array{name: string, guest: bool}|null */
+/** @return array{id: string, name: string, key: string, guest: bool}|null */
 function current_user(): ?array
 {
-    return read_cookie('saaz_user');
+    $user = read_cookie('saaz_user');
+
+    return isset($user['id']) ? $user : null;
 }
 
-function log_in(string $name, bool $guest = false): void
+/** @param array{id: string, name: string, key: string} $user */
+function log_in(array $user, bool $guest = false): void
 {
-    write_cookie('saaz_user', ['name' => $name, 'guest' => $guest]);
+    write_cookie('saaz_user', $user + ['guest' => $guest]);
 }
 
 function log_out(): void

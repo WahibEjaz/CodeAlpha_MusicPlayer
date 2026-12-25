@@ -11,7 +11,8 @@ function setting(string $name): string
     return (string) ($local[$name] ?? getenv($name) ?: '');
 }
 
-function has_database(): bool
+/** With these settings the accounts are kept in MySQL. Without them, in Firebase. */
+function has_mysql(): bool
 {
     return setting('DB_HOST') !== '';
 }

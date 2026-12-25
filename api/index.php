@@ -63,7 +63,7 @@ try {
     $user = current_user();
 
     if ($sending && $path === '/guest') {
-        log_in('Guest', true);
+        log_in(['id' => 'guest', 'name' => 'Guest', 'key' => ''], true);
         go('/home');
     }
 
@@ -72,39 +72,69 @@ try {
         go('/');
     }
 
-    if ($path === '/signup' || $path === '/login') {
+    if (in_array($path, ['/signup', '/login', '/forgot'], true)) {
         if ($user && !$user['guest']) {
             go('/home');
         }
-        $new = $path === '/signup';
+        $kind = substr($path, 1);
+        $email = trim(field('email'));
         $name = trim(field('name'));
         $errors = [];
+        $sent = false;
         if ($sending) {
-            if ($new) {
-                $errors = sign_up($name, field('password'));
-            } else {
-                $found = check_login($name, field('password'));
-                $name = $found ?? $name;
-                $errors = $found === null ? ['form' => 'The name or the password is wrong.'] : [];
+            try {
+                if ($kind === 'forgot') {
+                    users()->reset($email);
+                    $sent = true;
+                } elseif ($kind === 'login') {
+                    $found = users()->find($email, field('password'));
+                    $errors = $found ? [] : ['form' => 'The email or the password is wrong.'];
+                } else {
+                    $errors = check_account($email, $name, field('password'));
+                    $found = $errors ? null : users()->add($email, $name, field('password'));
+                }
+            } catch (FormProblem $problem) {
+                // The page does not tell a stranger which emails have an account
+                $hide = $kind === 'forgot' && $problem->field === 'form' && str_contains($problem->getMessage(), 'wrong');
+                $sent = $hide;
+                $errors = $hide ? [] : [$problem->field => $problem->getMessage()];
             }
-            if (!$errors) {
-                log_in($name);
+            if (!$errors && $kind !== 'forgot') {
+                log_in($found);
                 go('/home');
             }
         }
-        show('account', ['title' => $new ? 'Create an account' : 'Log in', 'new' => $new, 'name' => $name, 'errors' => $errors], $errors ? 422 : 200);
+        $title = ['signup' => 'Create an account', 'login' => 'Log in', 'forgot' => 'Forgot your password?'][$kind];
+        show('account', compact('title', 'kind', 'email', 'name', 'errors', 'sent'), $errors ? 422 : 200);
+    }
+
+    if ($path === '/library' && $sending) {
+        $library = strlen($body = (string) file_get_contents('php://input')) < 60000 ? clean_library($body) : null;
+        if (!$user || $user['guest'] || $library === null) {
+            http_response_code($user ? 400 : 401);
+            exit;
+        }
+        users()->saveLibrary($user, $library);
+        http_response_code(204);
+        exit;
     }
 
     if ($path === '/home') {
-        $user ? show('player', ['title' => 'Home', 'user' => $user]) : go('/login');
+        $user || go('/login');
+        $library = $user['guest'] ? null : json_decode(users()->library($user) ?? '{"likes":[],"playlists":[]}', true);
+        show('player', ['title' => 'Home', 'user' => $user, 'library' => $library]);
     }
 
     if ($path === '/') {
         $user ? go('/home') : show('welcome', ['title' => 'Saaz']);
     }
-} catch (PDOException $error) {
+} catch (LoggedOut) {
+    log_out();
+    $path === '/library' ? http_response_code(401) : go('/login');
+    exit;
+} catch (PDOException | AccountsOffline $error) {
     error_log($error->getMessage());
-    show('message', ['title' => 'Accounts are not working right now', 'line' => 'You can still listen as a guest from the first page.'], 503);
+    show('message', ['title' => 'Accounts are not working right now', 'line' => 'Try again in a few minutes.'], 503);
 } catch (RuntimeException $error) {
     error_log($error->getMessage());
     show('message', ['title' => 'Saaz is not set up yet', 'line' => 'A setting is missing. The server log says which one.'], 503);

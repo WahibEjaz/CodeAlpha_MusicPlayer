@@ -3,7 +3,9 @@ USE saaz;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(20) NOT NULL UNIQUE,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    name VARCHAR(40) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
+    library TEXT, -- likes and playlists as JSON
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
